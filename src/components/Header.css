@@ -1,0 +1,191 @@
+
+/* HEADER */
+.apti-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: #ffffff;
+    box-shadow: 0 3px 20px rgba(69, 35, 130, 0.07);
+}
+
+.apti-header .navbar {
+    padding: 13px 0;
+}
+
+/* LOGO */
+.apti-brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 27px;
+    font-weight: 800;
+    color: #24143f !important;
+    transition: 0.3s ease;
+}
+
+.apti-brand:hover {
+    transform: scale(1.04);
+}
+
+.apti-brand img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    transition: 0.4s ease;
+}
+
+.apti-brand:hover img {
+    transform: rotate(-8deg);
+}
+
+.brand-purple {
+    color: #783cf4;
+}
+
+/* NAVIGATION */
+.apti-nav {
+    gap: 10px;
+}
+
+.apti-nav .nav-link {
+    color: #51465f;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 10px 15px !important;
+    position: relative;
+    transition: 0.3s ease;
+}
+
+.apti-nav .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 3px;
+    width: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #6c3bef, #a855f7);
+    border-radius: 10px;
+    transform: translateX(-50%);
+    transition: width 0.3s ease;
+}
+
+.apti-nav .nav-link:hover,
+.apti-nav .nav-link.active {
+    color: #6c3bef;
+}
+
+.apti-nav .nav-link:hover::after,
+.apti-nav .nav-link.active::after {
+    width: 65%;
+}
+
+/* HEADER BUTTONS */
+.apti-header-buttons {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+/* LOGIN BUTTON */
+.apti-login-btn {
+    text-decoration: none;
+    color: #6c3bef;
+    border: 1.5px solid #6c3bef;
+    padding: 10px 24px;
+    border-radius: 9px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.apti-login-btn:hover {
+    background: #f3edff;
+    color: #5428cb;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 14px rgba(108, 59, 239, 0.12);
+}
+
+/* REGISTER BUTTON */
+.apti-register-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #ffffff;
+    background: linear-gradient(120deg, #6c3bef, #9333ea);
+    padding: 11px 22px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.35s ease;
+    box-shadow: 0 4px 12px rgba(108, 59, 239, 0.2);
+}
+
+.apti-register-btn i {
+    transition: transform 0.3s ease;
+}
+
+.apti-register-btn:hover {
+    color: white;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(108, 59, 239, 0.35);
+}
+
+.apti-register-btn:hover i {
+    transform: translate(4px, -4px);
+}
+
+/* MOBILE TOGGLER */
+.apti-toggler {
+    color: #6c3bef;
+    border: 1px solid #d9caff;
+    font-size: 23px;
+    padding: 5px 11px;
+    border-radius: 8px;
+}
+
+.apti-toggler:focus {
+    box-shadow: 0 0 0 3px rgba(108, 59, 239, 0.15);
+}
+
+/* RESPONSIVE */
+@media (max-width: 991px) {
+
+    .apti-header .navbar-collapse {
+        padding: 20px 0 10px;
+    }
+
+    .apti-nav {
+        gap: 4px;
+    }
+
+    .apti-nav .nav-link {
+        padding: 11px 5px !important;
+    }
+
+    .apti-nav .nav-link::after {
+        left: 0;
+        transform: none;
+    }
+
+    .apti-nav .nav-link:hover::after,
+    .apti-nav .nav-link.active::after {
+        width: 35px;
+    }
+
+    .apti-header-buttons {
+        margin-top: 15px;
+        padding-top: 15px;
+        border-top: 1px solid #eee7fa;
+    }
+}
+
+@media (max-width: 576px) {
+    .apti-brand {
+        font-size: 23px;
+    }
+
+    .apti-brand img {
+        width: 42px;
+        height: 42px;
+    }
+}

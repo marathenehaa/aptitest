@@ -1,0 +1,133 @@
+
+.result-page {
+    min-height: 100vh;
+    background: #f8f7fc;
+    padding: 60px 20px;
+}
+
+.result-card {
+    max-width: 850px;
+    margin: auto;
+    padding: 40px;
+    background: white;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(40, 20, 80, 0.08);
+}
+
+.result-icon {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eee7ff;
+    color: #7548ee;
+    border-radius: 50%;
+    font-size: 35px;
+}
+
+.result-card h1 {
+    color: #282039;
+    font-weight: 800;
+}
+
+.result-subtitle {
+    color: #858092;
+    margin-bottom: 25px;
+}
+
+.result-card h3 {
+    color: #7548ee;
+    font-weight: 700;
+}
+
+.result-percentage {
+    font-size: 55px;
+    font-weight: 800;
+    color: #7548ee;
+    margin-top: 15px;
+}
+
+.result-score {
+    color: #696477;
+    font-weight: 600;
+}
+
+.result-stats {
+    margin-top: 30px;
+}
+
+.result-stat {
+    padding: 25px 10px;
+    border-radius: 12px;
+}
+
+.result-stat h4 {
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.result-stat p {
+    margin-bottom: 0;
+    font-size: 14px;
+}
+
+.correct {
+    background: #e9f9ef;
+    color: #168344;
+}
+
+.incorrect {
+    background: #fff0f0;
+    color: #d33b3b;
+}
+
+.unanswered {
+    background: #fff7e5;
+    color: #b77912;
+}
+
+.result-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 35px;
+    flex-wrap: wrap;
+}
+
+.result-home-btn,
+.result-test-btn {
+    padding: 13px 22px;
+    border-radius: 9px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.result-home-btn {
+    background: linear-gradient(120deg, #7548ee, #9333ea);
+    color: white;
+}
+
+.result-test-btn {
+    background: white;
+    color: #7548ee;
+    border: 1px solid #d9caff;
+}
+
+@media (max-width: 576px) {
+    .result-card {
+        padding: 25px 18px;
+    }
+
+    .result-percentage {
+        font-size: 42px;
+    }
+
+    .result-buttons {
+        flex-direction: column;
+    }
+}
