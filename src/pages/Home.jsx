@@ -323,7 +323,7 @@ const Home = () => {
                                 platform to practice and evaluate yourself.
                             </p>
 
-                            <Link to="/register" className="why-button">
+                            <Link to="/categories" className="why-button">
                                 Join AptiTest
                                 <i className="bi bi-arrow-right"></i>
                             </Link>

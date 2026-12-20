@@ -5,15 +5,12 @@ import logo from '../assets/aptitest_logo.png';
 import './Header.css';
 
 const Header = () => {
-
     const [menuOpen, setMenuOpen] = useState(false);
     const [user, setUser] = useState(null);
 
     const navigate = useNavigate();
 
-    // Check logged-in user
     useEffect(() => {
-
         const checkUser = () => {
             const storedUser = localStorage.getItem('user');
 
@@ -38,17 +35,13 @@ const Header = () => {
             window.removeEventListener('storage', checkUser);
             window.removeEventListener('authChange', checkUser);
         };
-
     }, []);
 
-    // Close mobile menu
     const closeMenu = () => {
         setMenuOpen(false);
     };
 
-    // Logout
     const handleLogout = () => {
-
         localStorage.removeItem('token');
         localStorage.removeItem('user');
 
@@ -58,15 +51,16 @@ const Header = () => {
         window.dispatchEvent(new Event('authChange'));
 
         alert('You have logged out successfully!');
-
         navigate('/login');
     };
+
+    const navClass = ({ isActive }) =>
+        `nav-link ${isActive ? 'active' : ''}`;
 
     return (
         <header className="apti-header">
 
             <nav className="navbar navbar-expand-lg">
-
                 <div className="container">
 
                     {/* Logo */}
@@ -98,66 +92,55 @@ const Header = () => {
 
                         <ul className="navbar-nav mx-auto apti-nav">
 
-                            {/* Home */}
                             <li className="nav-item">
                                 <NavLink
                                     to="/"
                                     end
-                                    className={({ isActive }) =>
-                                        `nav-link ${isActive ? 'active' : ''}`
-                                    }
+                                    className={navClass}
                                     onClick={closeMenu}
                                 >
                                     Home
                                 </NavLink>
                             </li>
 
-                            {/* Dashboard */}
+                             <li className="nav-item">
+                                <NavLink
+                                    to="/about"
+                                    className={navClass}
+                                    onClick={closeMenu}
+                                >
+                                    About Us
+                                </NavLink>
+                            </li>
+
                             <li className="nav-item">
                                 <NavLink
                                     to="/dashboard"
-                                    className={({ isActive }) =>
-                                        `nav-link ${isActive ? 'active' : ''}`
-                                    }
+                                    className={navClass}
                                     onClick={closeMenu}
                                 >
                                     Dashboard
                                 </NavLink>
                             </li>
 
-                            {/* Categories */}
                             <li className="nav-item">
                                 <NavLink
                                     to="/categories"
-                                    className={({ isActive }) =>
-                                        `nav-link ${isActive ? 'active' : ''}`
-                                    }
+                                    className={navClass}
                                     onClick={closeMenu}
                                 >
                                     Categories
                                 </NavLink>
                             </li>
 
-                            {/* About Us */}
                             <li className="nav-item">
-                                <a
-                                    href="/#about"
-                                    className="nav-link"
-                                    onClick={closeMenu}
-                                >
-                                    About Us
-                                </a>
-                            </li>
-
-                            {/* Contact */}
-                            <li className="nav-item">
-                                <a
-                                    href="/#contact"
-                                    className="nav-link"
+                                <NavLink
+                                    to="/contact"
+                                    className={navClass}
                                     onClick={closeMenu}
                                 >
                                     Contact
-                                </a>
+                                </NavLink>
                             </li>
 
                         </ul>
@@ -166,9 +149,7 @@ const Header = () => {
                         <div className="apti-header-buttons">
 
                             {user ? (
-
                                 <>
-                                    {/* Logged-in User */}
                                     <Link
                                         to="/profile"
                                         className="apti-login-btn"
@@ -178,7 +159,6 @@ const Header = () => {
                                         {user.name}
                                     </Link>
 
-                                    {/* Logout */}
                                     <button
                                         type="button"
                                         className="apti-register-btn"
@@ -188,11 +168,8 @@ const Header = () => {
                                         <i className="bi bi-box-arrow-right ms-2"></i>
                                     </button>
                                 </>
-
                             ) : (
-
                                 <>
-                                    {/* Login */}
                                     <Link
                                         to="/login"
                                         className="apti-login-btn"
@@ -201,7 +178,6 @@ const Header = () => {
                                         Login
                                     </Link>
 
-                                    {/* Get Started */}
                                     <Link
                                         to="/register"
                                         className="apti-register-btn"
@@ -211,17 +187,12 @@ const Header = () => {
                                         <i className="bi bi-arrow-up-right"></i>
                                     </Link>
                                 </>
-
                             )}
 
                         </div>
-
                     </div>
-
                 </div>
-
             </nav>
-
         </header>
     );
 };

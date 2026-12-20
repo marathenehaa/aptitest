@@ -17,19 +17,17 @@ const Dashboard = () => {
         }
     });
 
-    // Test attempts
+    // Dashboard states
     const [attempts, setAttempts] = useState([]);
-
     const [loading, setLoading] = useState(true);
-    const [historyLoading, setHistoryLoading] = useState(true);
     const [error, setError] = useState('');
 
-    // Verify user and fetch test history
+    // Fetch user profile and test attempts
     useEffect(() => {
 
         const token = localStorage.getItem('token');
 
-        if (!token || !user) {
+        if (!token) {
             navigate('/login', { replace: true });
             return;
         }
@@ -40,7 +38,7 @@ const Dashboard = () => {
 
             try {
 
-                // Verify logged-in user
+                // Get student profile
                 const profileResponse = await axios.get(
                     'http://localhost:5000/api/auth/profile',
                     {
@@ -63,53 +61,29 @@ const Dashboard = () => {
 
                 window.dispatchEvent(new Event('authChange'));
 
-                setLoading(false);
-
-                // Fetch student's test attempts
-                try {
-
-                    const attemptsResponse = await axios.get(
-                        'http://localhost:5000/api/test-attempts/my-attempts',
-                        {
-                            headers: {
-                                Authorization: `Bearer ${token}`
-                            }
+                // Get student's test attempts
+                const attemptsResponse = await axios.get(
+                    'http://localhost:5000/api/test-attempts/my-attempts',
+                    {
+                        headers: {
+                            Authorization: `Bearer ${token}`
                         }
-                    );
-
-                    if (isMounted) {
-                        setAttempts(
-                            attemptsResponse.data.attempts || []
-                        );
                     }
+                );
 
-                } catch (historyError) {
+                if (!isMounted) return;
 
-                    console.error(
-                        'Test history error:',
-                        historyError
-                    );
+                setAttempts(
+                    attemptsResponse.data.attempts || []
+                );
 
-                    if (isMounted) {
-                        setError(
-                            historyError.response?.data?.message ||
-                            'Unable to load test history.'
-                        );
-                    }
+            } catch (err) {
 
-                } finally {
+                console.error('Dashboard error:', err);
 
-                    if (isMounted) {
-                        setHistoryLoading(false);
-                    }
+                if (!isMounted) return;
 
-                }
-
-            } catch (error) {
-
-                console.error('Profile verification error:', error);
-
-                if (isMounted) {
+                if (err.response?.status === 401) {
 
                     localStorage.removeItem('token');
                     localStorage.removeItem('user');
@@ -117,6 +91,14 @@ const Dashboard = () => {
                     window.dispatchEvent(new Event('authChange'));
 
                     navigate('/login', { replace: true });
+
+                } else {
+
+                    setError(
+                        err.response?.data?.message ||
+                        'Unable to load dashboard data.'
+                    );
+
                 }
 
             } finally {
@@ -137,7 +119,7 @@ const Dashboard = () => {
 
     }, [navigate]);
 
-    // Dashboard Statistics
+    // Calculate dashboard statistics
     const totalAttempts = attempts.length;
 
     const completedTests = attempts.filter(
@@ -147,14 +129,31 @@ const Dashboard = () => {
     const averageScore = totalAttempts
         ? Math.round(
             attempts.reduce(
-                (total, item) => total + item.percentage,
+                (total, item) => total + Number(item.percentage || 0),
                 0
             ) / totalAttempts
         )
         : 0;
 
-    // Only completed attempts are currently stored.
+    // Pending tests are not implemented yet
     const pendingTests = 0;
+
+    // Show latest attempts first
+    const recentAttempts = [...attempts]
+        .sort(
+            (a, b) =>
+                new Date(b.createdAt) - new Date(a.createdAt)
+        )
+        .slice(0, 5);
+
+    if (!user && loading) {
+        return (
+            <div className="dashboard-page text-center py-5">
+                <div className="spinner-border text-primary"></div>
+                <p className="mt-3">Loading dashboard...</p>
+            </div>
+        );
+    }
 
     if (!user) return null;
 
@@ -194,7 +193,14 @@ const Dashboard = () => {
                 {loading && (
                     <div className="dashboard-sync mt-3">
                         <span className="spinner-border spinner-border-sm"></span>
-                        <span>Updating your account...</span>
+                        <span>Updating your dashboard...</span>
+                    </div>
+                )}
+
+                {/* Error */}
+                {error && (
+                    <div className="alert alert-danger mt-3">
+                        {error}
                     </div>
                 )}
 
@@ -202,6 +208,7 @@ const Dashboard = () => {
                 <div className="row g-4 mt-3">
 
                     <div className="col-md-6 col-lg-3">
+
                         <div className="dashboard-stat-card">
 
                             <div className="stat-icon purple">
@@ -209,12 +216,15 @@ const Dashboard = () => {
                             </div>
 
                             <h2>{totalAttempts}</h2>
+
                             <p>Tests Attempted</p>
 
                         </div>
+
                     </div>
 
                     <div className="col-md-6 col-lg-3">
+
                         <div className="dashboard-stat-card">
 
                             <div className="stat-icon blue">
@@ -222,12 +232,15 @@ const Dashboard = () => {
                             </div>
 
                             <h2>{averageScore}%</h2>
+
                             <p>Average Score</p>
 
                         </div>
+
                     </div>
 
                     <div className="col-md-6 col-lg-3">
+
                         <div className="dashboard-stat-card">
 
                             <div className="stat-icon green">
@@ -235,12 +248,15 @@ const Dashboard = () => {
                             </div>
 
                             <h2>{completedTests}</h2>
+
                             <p>Completed Tests</p>
 
                         </div>
+
                     </div>
 
                     <div className="col-md-6 col-lg-3">
+
                         <div className="dashboard-stat-card">
 
                             <div className="stat-icon orange">
@@ -248,9 +264,11 @@ const Dashboard = () => {
                             </div>
 
                             <h2>{pendingTests}</h2>
+
                             <p>Pending Tests</p>
 
                         </div>
+
                     </div>
 
                 </div>
@@ -259,12 +277,16 @@ const Dashboard = () => {
                 <div className="dashboard-section">
 
                     <div className="dashboard-section-heading">
+
                         <h3>Quick Actions</h3>
+
                         <p>Manage your aptitude preparation.</p>
+
                     </div>
 
                     <div className="row g-4">
 
+                        {/* Start New Test */}
                         <div className="col-md-6 col-lg-4">
 
                             <Link
@@ -292,6 +314,7 @@ const Dashboard = () => {
 
                         </div>
 
+                        {/* My Profile */}
                         <div className="col-md-6 col-lg-4">
 
                             <Link
@@ -319,9 +342,13 @@ const Dashboard = () => {
 
                         </div>
 
+                        {/* My Performance */}
                         <div className="col-md-6 col-lg-4">
 
-                            <div className="dashboard-action-card disabled-card">
+                            <Link
+                                to="/performance"
+                                className="dashboard-action-card"
+                            >
 
                                 <div className="action-icon">
                                     <i className="bi bi-bar-chart-line"></i>
@@ -335,14 +362,11 @@ const Dashboard = () => {
                                 </p>
 
                                 <span>
-                                    {totalAttempts > 0
-                                        ? 'Performance Available'
-                                        : 'No Performance Yet'
-                                    }
-                                    <i className="bi bi-bar-chart"></i>
+                                    View Performance
+                                    <i className="bi bi-arrow-right"></i>
                                 </span>
 
-                            </div>
+                            </Link>
 
                         </div>
 
@@ -363,19 +387,11 @@ const Dashboard = () => {
 
                     </div>
 
-                    {historyLoading ? (
+                    {loading ? (
 
                         <div className="dashboard-empty">
                             <div className="spinner-border text-primary"></div>
                             <p className="mt-3">Loading test history...</p>
-                        </div>
-
-                    ) : error ? (
-
-                        <div className="dashboard-empty">
-                            <i className="bi bi-exclamation-circle"></i>
-                            <h5>Unable to Load Test History</h5>
-                            <p>{error}</p>
                         </div>
 
                     ) : attempts.length === 0 ? (
@@ -408,6 +424,7 @@ const Dashboard = () => {
                             <table className="table align-middle">
 
                                 <thead>
+
                                     <tr>
                                         <th>Test Category</th>
                                         <th>Date</th>
@@ -416,28 +433,33 @@ const Dashboard = () => {
                                         <th>Correct</th>
                                         <th>Incorrect</th>
                                         <th>Unanswered</th>
-                                        <th>Status</th>
                                     </tr>
+
                                 </thead>
 
                                 <tbody>
 
-                                    {attempts.map((attempt) => (
+                                    {recentAttempts.map((attempt) => (
 
                                         <tr key={attempt._id}>
 
                                             <td>
-                                                <strong>{attempt.category}</strong>
+                                                <strong>
+                                                    {attempt.category}
+                                                </strong>
                                             </td>
 
                                             <td>
-                                                {new Date(
-                                                    attempt.createdAt
-                                                ).toLocaleDateString('en-IN')}
+                                                {attempt.createdAt
+                                                    ? new Date(
+                                                        attempt.createdAt
+                                                    ).toLocaleDateString('en-IN')
+                                                    : '-'}
                                             </td>
 
                                             <td>
-                                                {attempt.score}/{attempt.totalQuestions}
+                                                {attempt.score}/
+                                                {attempt.totalQuestions}
                                             </td>
 
                                             <td>
@@ -458,12 +480,6 @@ const Dashboard = () => {
                                                 {attempt.unanswered}
                                             </td>
 
-                                            <td>
-                                                <span className="badge bg-success">
-                                                    {attempt.status}
-                                                </span>
-                                            </td>
-
                                         </tr>
 
                                     ))}
@@ -474,6 +490,19 @@ const Dashboard = () => {
 
                         </div>
 
+                    )}
+
+                    {/* View All Performance */}
+                    {attempts.length > 0 && (
+                        <div className="text-end mt-3">
+                            <Link
+                                to="/performance"
+                                className="dashboard-start-btn"
+                            >
+                                View All Performance
+                                <i className="bi bi-arrow-right"></i>
+                            </Link>
+                        </div>
                     )}
 
                 </div>

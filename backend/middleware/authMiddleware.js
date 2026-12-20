@@ -1,6 +1,8 @@
+
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 
+// Check whether user is logged in
 const protect = async (req, res, next) => {
     try {
         let token;
@@ -26,7 +28,7 @@ const protect = async (req, res, next) => {
         if (!req.user) {
             return res.status(401).json({
                 success: false,
-                message: 'User no longer exists'
+                message: 'User no longer exists.'
             });
         }
 
@@ -35,9 +37,24 @@ const protect = async (req, res, next) => {
     } catch (error) {
         return res.status(401).json({
             success: false,
-            message: 'Invalid or expired token'
+            message: 'Invalid or expired token.'
         });
     }
 };
 
-module.exports = { protect };
+// Check whether logged-in user is admin
+const adminOnly = (req, res, next) => {
+    if (req.user && req.user.role === 'admin') {
+        next();
+    } else {
+        return res.status(403).json({
+            success: false,
+            message: 'Access denied. Admin only.'
+        });
+    }
+};
+
+module.exports = {
+    protect,
+    adminOnly
+};

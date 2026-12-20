@@ -1,64 +1,94 @@
+
 const TestAttempt = require('../models/TestAttempt');
+const Question = require('../models/Question');
 
 // Save Test Attempt
 const saveTestAttempt = async (req, res) => {
     try {
-        const {
+        const { category, answers } = req.body;
+
+        if (!category || !Array.isArray(answers)) {
+            return res.status(400).json({
+                success: false,
+                message: 'Category and answers are required.'
+            });
+        }
+
+        if (!answers.every(item =>
+            item &&
+            typeof item.questionId === 'string' &&
+            Number.isInteger(item.selectedOptionIndex) &&
+            item.selectedOptionIndex >= 0 &&
+            item.selectedOptionIndex <= 3
+        )) {
+            return res.status(400).json({
+                success: false,
+                message: 'Invalid answer format.'
+            });
+        }
+
+        const questionIds = answers.map(item => item.questionId);
+
+        // Prevent duplicate question submissions
+        if (new Set(questionIds).size !== questionIds.length) {
+            return res.status(400).json({
+                success: false,
+                message: 'Duplicate question answers found.'
+            });
+        }
+
+        // Fetch all active questions in this category
+        const questions = await Question.find({
             category,
-            totalQuestions,
-            attempted,
-            correctAnswers,
-            incorrectAnswers,
-            unanswered,
-            score,
-            percentage
-        } = req.body;
+            isActive: true
+        }).select('correctAnswer');
 
-        if (
-            !category ||
-            totalQuestions == null ||
-            attempted == null ||
-            correctAnswers == null ||
-            incorrectAnswers == null ||
-            unanswered == null ||
-            score == null ||
-            percentage == null
-        ) {
-            return res.status(400).json({
+        if (questions.length === 0) {
+            return res.status(404).json({
                 success: false,
-                message: 'Please provide all test result details.'
+                message: 'No active questions found.'
             });
         }
 
-        const values = [
-            totalQuestions,
-            attempted,
-            correctAnswers,
-            incorrectAnswers,
-            unanswered,
-            score,
-            percentage
-        ];
+        const questionMap = new Map(
+            questions.map(question => [
+                question._id.toString(),
+                question.correctAnswer
+            ])
+        );
 
-        if (
-            values.some(value => !Number.isFinite(value) || value < 0) ||
-            !Number.isInteger(totalQuestions) ||
-            !Number.isInteger(attempted) ||
-            !Number.isInteger(correctAnswers) ||
-            !Number.isInteger(incorrectAnswers) ||
-            !Number.isInteger(unanswered) ||
-            attempted + unanswered !== totalQuestions ||
-            correctAnswers + incorrectAnswers !== attempted ||
-            score !== correctAnswers ||
-            percentage > 100 ||
-            percentage !== Math.round((correctAnswers / totalQuestions) * 100) ||
-            totalQuestions === 0
-        ) {
-            return res.status(400).json({
-                success: false,
-                message: 'Invalid test result details.'
-            });
+        // Verify submitted question IDs belong to this category
+        for (const answer of answers) {
+            if (!questionMap.has(answer.questionId)) {
+                return res.status(400).json({
+                    success: false,
+                    message: 'Invalid question submitted.'
+                });
+            }
         }
+
+        const totalQuestions = questions.length;
+        const attempted = answers.length;
+
+        let correctAnswers = 0;
+
+        answers.forEach(answer => {
+            if (
+                questionMap.get(answer.questionId) ===
+                answer.selectedOptionIndex
+            ) {
+                correctAnswers++;
+            }
+        });
+
+        const incorrectAnswers = attempted - correctAnswers;
+        const unanswered = totalQuestions - attempted;
+
+        const score = correctAnswers;
+
+        const percentage = Math.round(
+            (correctAnswers / totalQuestions) * 100
+        );
 
         const testAttempt = await TestAttempt.create({
             user: req.user._id,
@@ -80,10 +110,11 @@ const saveTestAttempt = async (req, res) => {
         });
 
     } catch (error) {
+        console.error('Save Test Attempt Error:', error);
+
         res.status(500).json({
             success: false,
-            message: 'Unable to save test result.',
-            error: error.message
+            message: 'Unable to save test result.'
         });
     }
 };
@@ -105,8 +136,7 @@ const getMyTestAttempts = async (req, res) => {
     } catch (error) {
         res.status(500).json({
             success: false,
-            message: 'Unable to fetch test history.',
-            error: error.message
+            message: 'Unable to fetch test history.'
         });
     }
 };

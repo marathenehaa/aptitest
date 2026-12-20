@@ -14,7 +14,7 @@ const Footer = () => {
     };
 
     return (
-        <footer className="apti-footer" id="contact">
+        <footer className="apti-footer">
 
             <div className="container">
 
@@ -24,13 +24,10 @@ const Footer = () => {
                     <div className="col-lg-4 col-md-6">
 
                         <Link to="/" className="footer-brand">
-
                             <img src={logo} alt="AptiTest Logo" />
-
                             <span>
                                 Apti<span>Test</span>
                             </span>
-
                         </Link>
 
                         <p className="footer-about">
@@ -40,7 +37,6 @@ const Footer = () => {
                         </p>
 
                         <div className="footer-social">
-
                             <a href="https://www.facebook.com/" target="_blank" rel="noreferrer" aria-label="Facebook">
                                 <i className="bi bi-facebook"></i>
                             </a>
@@ -56,7 +52,6 @@ const Footer = () => {
                             <a href="https://github.com/" target="_blank" rel="noreferrer" aria-label="GitHub">
                                 <i className="bi bi-github"></i>
                             </a>
-
                         </div>
 
                     </div>
@@ -68,9 +63,9 @@ const Footer = () => {
 
                         <ul className="footer-list">
                             <li><Link to="/">Home</Link></li>
-                            <li><a href="/#about">About Us</a></li>
-                            <li><Link to="/login">Login</Link></li>
-                            <li><Link to="/register">Register</Link></li>
+                            <li><Link to="/about">About Us</Link></li>
+                            <li><Link to="/categories">Categories</Link></li>
+                            <li><Link to="/contact">Contact Us</Link></li>
                         </ul>
 
                     </div>
@@ -81,10 +76,12 @@ const Footer = () => {
                         <h5>Our Categories</h5>
 
                         <ul className="footer-list">
-                            <li><a href="/#categories">Quantitative Aptitude</a></li>
-                            <li><a href="/#categories">Logical Reasoning</a></li>
-                            <li><a href="/#categories">Verbal Ability</a></li>
-                            <li><a href="/#categories">Technical MCQs</a></li>
+                            <li><Link to="/categories">Quantitative Aptitude</Link></li>
+                            <li><Link to="/categories">Logical Reasoning</Link></li>
+                            <li><Link to="/categories">Verbal Ability</Link></li>
+                            <li><Link to="/categories">Data Interpretation</Link></li>
+                            <li><Link to="/categories">Technical MCQs</Link></li>
+                            <li><Link to="/categories">Programming</Link></li>
                         </ul>
 
                     </div>
@@ -103,6 +100,11 @@ const Footer = () => {
                             <i className="bi bi-globe"></i>
                             <span>Online Aptitude Platform</span>
                         </div>
+
+                        <Link to="/contact" className="footer-contact-link">
+                            Contact Support
+                            <i className="bi bi-arrow-right"></i>
+                        </Link>
 
                         <button
                             className="back-top-btn"

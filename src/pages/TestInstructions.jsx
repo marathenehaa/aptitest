@@ -7,43 +7,43 @@ const categories = [
     {
         id: 1,
         name: 'Quantitative Aptitude',
-        questions: 25,
-        duration: 30,
+        questions: 10,
+        duration: 10,
         level: 'Beginner to Advanced'
     },
     {
         id: 2,
         name: 'Logical Reasoning',
-        questions: 25,
-        duration: 30,
+        questions: 10,
+        duration: 10,
         level: 'Intermediate'
     },
     {
         id: 3,
         name: 'Verbal Ability',
-        questions: 20,
-        duration: 25,
+        questions: 10,
+        duration: 10,
         level: 'Beginner'
     },
     {
         id: 4,
         name: 'Data Interpretation',
-        questions: 20,
-        duration: 25,
+        questions: 10,
+        duration: 10,
         level: 'Intermediate'
     },
     {
         id: 5,
         name: 'Technical MCQs',
-        questions: 30,
-        duration: 40,
+        questions: 10,
+        duration: 10,
         level: 'Intermediate'
     },
     {
         id: 6,
         name: 'Programming',
-        questions: 25,
-        duration: 35,
+        questions: 10,
+        duration: 10,
         level: 'Advanced'
     }
 ];

@@ -7,35 +7,38 @@ import Header from './components/Header';
 import Footer from './components/Footer';
 import ProtectedRoute from './components/ProtectedRoute';
 
-// Pages
+// Main Pages
 import Home from './pages/Home';
-import Dashboard from './pages/Dashboard';
+import About from './pages/About';
+import Contact from './pages/Contact';
 import Categories from './pages/Categories';
+import Dashboard from './pages/Dashboard';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import Profile from './pages/Profile';
+
+// Test Pages
 import TestInstructions from './pages/TestInstructions';
 import Test from './pages/Test';
 import Result from './pages/Result';
+import Performance from './pages/Performance';
 
 const App = () => {
-
     return (
         <>
-
-            {/* Header */}
             <Header />
 
-            {/* Application Routes */}
             <Routes>
 
-                {/* Home Page */}
-                <Route
-                    path="/"
-                    element={<Home />}
-                />
+                {/* Public Routes */}
+                <Route path="/" element={<Home />} />
+                <Route path="/about" element={<About />} />
+                <Route path="/contact" element={<Contact />} />
+                <Route path="/categories" element={<Categories />} />
+                <Route path="/login" element={<Login />} />
+                <Route path="/register" element={<Register />} />
 
-                {/* Dashboard Page */}
+                {/* Protected Student Routes */}
                 <Route
                     path="/dashboard"
                     element={
@@ -45,25 +48,6 @@ const App = () => {
                     }
                 />
 
-                {/* Categories Page */}
-                <Route
-                    path="/categories"
-                    element={<Categories />}
-                />
-
-                {/* Login Page */}
-                <Route
-                    path="/login"
-                    element={<Login />}
-                />
-
-                {/* Register Page */}
-                <Route
-                    path="/register"
-                    element={<Register />}
-                />
-
-                {/* Profile Page */}
                 <Route
                     path="/profile"
                     element={
@@ -73,7 +57,15 @@ const App = () => {
                     }
                 />
 
-                {/* Test Instructions Page */}
+                <Route
+                    path="/performance"
+                    element={
+                        <ProtectedRoute>
+                            <Performance />
+                        </ProtectedRoute>
+                    }
+                />
+
                 <Route
                     path="/test-instructions/:id"
                     element={
@@ -83,7 +75,6 @@ const App = () => {
                     }
                 />
 
-                {/* Start Test Page */}
                 <Route
                     path="/start-test/:id"
                     element={
@@ -93,7 +84,6 @@ const App = () => {
                     }
                 />
 
-                {/* Result Page */}
                 <Route
                     path="/result"
                     element={
@@ -109,20 +99,15 @@ const App = () => {
                     element={
                         <div className="container text-center py-5">
                             <h1>404</h1>
-                            <h4>Page Not Found</h4>
+                            <h3>Page Not Found</h3>
                             <p>The page you are looking for does not exist.</p>
-                            <a href="/" className="btn btn-primary">
-                                Back to Home
-                            </a>
                         </div>
                     }
                 />
 
             </Routes>
 
-            {/* Footer */}
             <Footer />
-
         </>
     );
 };

@@ -9,8 +9,8 @@ const categories = [
     icon: 'bi-calculator',
     name: 'Quantitative Aptitude',
     description: 'Improve your mathematical skills with numbers, percentages, profit and loss.',
-    questions: 25,
-    duration: '30 Minutes',
+    questions: 10,
+    duration: '10 Minutes',
     level: 'Beginner to Advanced',
     color: 'purple'
   },
@@ -19,8 +19,8 @@ const categories = [
     icon: 'bi-puzzle',
     name: 'Logical Reasoning',
     description: 'Develop problem-solving skills through puzzles, patterns and logical questions.',
-    questions: 25,
-    duration: '30 Minutes',
+    questions: 10,
+    duration: '10 Minutes',
     level: 'Intermediate',
     color: 'blue'
   },
@@ -29,8 +29,8 @@ const categories = [
     icon: 'bi-chat-square-text',
     name: 'Verbal Ability',
     description: 'Improve English grammar, vocabulary, comprehension and communication.',
-    questions: 20,
-    duration: '25 Minutes',
+    questions: 10,
+    duration: '10 Minutes',
     level: 'Beginner',
     color: 'pink'
   },
@@ -39,8 +39,8 @@ const categories = [
     icon: 'bi-bar-chart',
     name: 'Data Interpretation',
     description: 'Practice charts, tables, graphs and data-based problem solving.',
-    questions: 20,
-    duration: '25 Minutes',
+    questions: 10,
+    duration: '10 Minutes',
     level: 'Intermediate',
     color: 'orange'
   },
@@ -49,8 +49,8 @@ const categories = [
     icon: 'bi-code-slash',
     name: 'Technical MCQs',
     description: 'Test your knowledge of programming, DBMS, networking and computer science.',
-    questions: 30,
-    duration: '40 Minutes',
+    questions: 10,
+    duration: '10 Minutes',
     level: 'Intermediate',
     color: 'green'
   },
@@ -59,8 +59,8 @@ const categories = [
     icon: 'bi-laptop',
     name: 'Programming',
     description: 'Practice coding concepts, output questions, logic and programming fundamentals.',
-    questions: 25,
-    duration: '35 Minutes',
+    questions: 10,
+    duration: '10 Minutes',
     level: 'Advanced',
     color: 'cyan'
   }
